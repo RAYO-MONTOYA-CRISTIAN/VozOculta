@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOZOCULTA - Mis Consultas Anónimas</title>
+    <!-- Jalamos las variables compartidas y el sidebar del muro -->
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Muro.css">
+    <!-- Lucide Icons para los gráficos de las consultas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Estilos específicos forzados internamente para maquetar la grilla de dos columnas -->
+    <style>
+        .consultas-container {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+            align-items: start;
+        }
+
+        /* --- COLUMNA IZQUIERDA: FORMULARIO --- */
+        .consulta-form-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--on-background);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-desc {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--on-background);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: var(--radius-default);
+            background-color: #eff4ff;
+            outline: none;
+            font-size: 14px;
+            color: var(--on-background);
+            font-family: var(--font-main);
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 140px;
+        }
+
+        .btn-send-query {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-default);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-send-query:hover {
+            background-color: #2a46a4;
+        }
+
+        /* --- COLUMNA DERECHA: HISTORIAL --- */
+        .historial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .historial-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--on-background);
+        }
+
+        .total-badge {
+            background-color: #e7ebfb;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .query-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+        }
+
+        .query-card-top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .query-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-default);
+            background-color: #eaf2ed;
+            color: #1d695f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .query-icon-wrapper.pending-bg {
+            background-color: #f1f4fb;
+            color: var(--on-surface-variant);
+        }
+
+        .query-info-meta {
+            flex: 1;
+        }
+
+        .query-info-meta h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--on-background);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dot-unread {
+            width: 6px;
+            height: 6px;
+            background-color: #ba1a1a;
+            border-radius: 50%;
+        }
+
+        .query-date {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 2px;
+        }
+
+        /* Chips de estado */
+        .status-chip {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-chip.responded {
+            background-color: #e2f3f0;
+            color: #1d695f;
+        }
+
+        .status-chip.pending {
+            background-color: #f1f4fb;
+            color: var(--on-surface-variant);
+        }
+
+        /* Bloque de respuesta desplegado */
+        .specialist-reply-box {
+            background-color: #f8f9fa;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            border-left: 3px solid #1d695f;
+            margin-top: 0.5rem;
+        }
+
+        .reply-header-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1d695f;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reply-text {
+            font-size: 14px;
+            font-style: italic;
+            color: var(--on-background);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .view-chat-link {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .view-chat-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- =========================================
+             BARRA LATERAL (Sidebar persistente de Muro.css)
+             ========================================= -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <h1 class="brand-title-sidebar">VOZOCULTA</h1>
+                
+                <nav class="main-nav">
+                    <a href="MuroComunitario.html" class="nav-item">
+                        <i data-lucide="message-square" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Muro Comunitario
+                    </a>
+                    <a href="MisConsultas.html" class="nav-item active">
+                        <i data-lucide="heart-handshake" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Mis Consultas
+                        <span class="badge">1</span>
+                    </a>
+                    <a href="Recursos.html" class="nav-item">
+                        <i data-lucide="book-open" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Recursos
+                    </a>
+                </nav>
+
+                <p class="panel-title">NOTIFICACIONES</p>
+                <div class="notification-panel">
+                    <div class="notification-card unread">
+                        <div class="noti-type">Nueva respuesta del especialista</div>
+                        <div class="noti-subject">Bloqueo en exámenes</div>
+                        <div class="noti-time">Hace 2 min</div>
+                    </div>
+                    <div class="notification-card">
+                        <div class="noti-type">Nueva respuesta del especialista</div>
+                        <div class="noti-subject">Ansiedad social en el campus</div>
+                        <div class="noti-time">Hace 1 hora</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-profile-mini">
+                    <div class="avatar light-purple-avatar"></div>
+                    <div class="user-info">
+                        <div class="user-name">Anónimo_4821</div>
+                        <div class="user-role">Estudiante</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================
+             CONTENIDO CENTRAL
+             ========================================= -->
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="spacer"></div>
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i data-lucide="bell" style="width: 22px; height: 22px;"></i>
+                        <div class="notification-dot"></div>
+                    </div>
+                    <span class="vertical-divider"></span>
+                    <div class="status-badge">
+                        Estado: <strong>Protegido</strong>
+                    </div>
+                </div>
+            </header>
+
+            <section style="margin-bottom: 2rem;">
+                <h2 style="font-size: 20px; font-weight: 700; color: var(--on-background);">Mis Consultas Anónimas</h2>
+            </section>
+
+            <!-- Grilla Principal Interna de Consultas -->
+            <div class="consultas-container">
+                
+                <!-- Columna Izquierda: Formulario (HU0003) -->
+                <section class="consulta-form-card">
+                    <h3 class="form-title">Nueva Consulta</h3>
+                    <p class="form-desc">Tu consulta será enviada a un psicólogo capacitado de forma 100% anónima.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Consulta anónima enviada con éxito al canal de psicólogos (TR-CON-001).');">
+                        <div class="form-group">
+                            <label for="asunto">Asunto</label>
+                            <input type="text" id="asunto" placeholder="Ej: Manejo de estrés" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="detalle">Detalle de tu situación</label>
+                            <textarea id="detalle" placeholder="Me siento mal" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send-query">
+                            <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                            Enviar Consulta
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Columna Derecha: Historial de Casos -->
+                <section class="history-section">
+                    <div class="historial-header">
+                        <h3>Historial de Consultas</h3>
+                        <span class="total-badge">Total: 2</span>
+                    </div>
+
+                    <div class="history-list">
+                        
+                        <!-- Caso 1: Respondido y Abierto (TR-CON-005) -->
+                        <article class="query-card">
+                            <div class="query-card-top">
+                                <div class="query-icon-wrapper">
+                                    <i data-lucide="message-square-text" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div class="query-info-meta">
+                                    <h4>Bloqueo en exámenes <span class="dot-unread"></span></h4>
+                                    <p class="query-date">Consulta realizada el 12 de Octubre</p>
+                                </div>
+                                <span class="status-chip responded">RESPONDIDA</span>
+                            </div>
+                            
+                            <!-- Caja Desplegable con la Respuesta del Psicólogo -->
+                            <div class="specialist-reply-box">
+                                <div class="reply-header-label">
+                                    <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+                                    Respuesta del Especialista
+                                </div>
+                                <p class="reply-text">"Hola, es normal sentir esto. Te sugiero probar técnicas de focalización..."</p>
+                                <a href="#" class="view-chat-link" onclick="event.preventDefault(); alert('Abriendo flujo de conversación completa con el especialista (TR-CON-005).');">Ver conversación completa</a>
+                            </div>
+                        </article>
+
+                        <!-- Caso 2: Pendiente -->
+                        <article class="query-card">
+                            <div class="query-card-top">
+                                <div class="query-icon-wrapper pending-bg">
+                                    <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div class="query-info-meta">
+                                    <h4>Ansiedad social en el campus</h4>
+                                    <p class="query-date">Consulta realizada hoy, 11:20 AM</p>
+                                </div>
+                                <span class="status-chip pending">PENDIENTE</span>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- BOTÓN DE PÁNICO (Obligatorio IHC en todas las vistas de alumnos) -->
+    <button class="fab-emergency" onclick="alert('Llamando de inmediato a la central de crisis de Bienestar Universitario UPN Sede SJL...');">
+        <i data-lucide="heart" style="width: 16px; height: 16px; fill: currentColor;"></i>
+        Ayuda inmediata
+    </button>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

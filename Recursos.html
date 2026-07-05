@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOZOCULTA - Recursos</title>
+    <!-- Jalamos las variables globales y la estructura del Muro que ya tienes listos -->
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Muro.css">
+    <!-- Lucide Icons para que se rendericen los iconos de las maquetas -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Forzamos los estilos específicos aquí dentro para que el navegador no se los salte -->
+    <style>
+        /* Estructura del buscador */
+        .search-container {
+            position: relative;
+            max-width: 400px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            border: none;
+            border-radius: var(--radius-default);
+            background-color: #f1f4fb;
+            outline: none;
+            font-size: 14px;
+            color: var(--on-background);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--on-surface-variant);
+        }
+
+        /* Botones de filtros redondos */
+        .filter-tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            border: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            background-color: #f1f4fb;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Contenedor de la grilla en 3 columnas horizontales */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* Diseño de las tarjetas multimedia */
+        .resource-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Fondos e iconos de los banners */
+        .bg-purple-card { background-color: #e8ddff; color: #3355c6; }
+        .bg-teal-card { background-color: #e2f3f0; color: #1d695f; }
+        .bg-orange-card { background-color: #fff1f1; color: #d32f2f; }
+
+        .card-details {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .card-type {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-blue { color: #3355c6; }
+        .type-teal { color: #1d695f; }
+        .type-orange { color: #d32f2f; }
+
+        .card-details h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--on-background);
+        }
+
+        .card-details p {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- =========================================
+             BARRA LATERAL (Sidebar persistente de Muro.css)
+             ========================================= -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <h1 class="brand-title-sidebar">VOZOCULTA</h1>
+                
+                <nav class="main-nav">
+                    <a href="MuroComunitario.html" class="nav-item">
+                        <i data-lucide="message-square" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Muro Comunitario
+                    </a>
+                    <a href="MisConsultas.html" class="nav-item">
+                        <i data-lucide="heart-handshake" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Mis Consultas
+                        <span class="badge">1</span>
+                    </a>
+                    <a href="Recursos.html" class="nav-item active">
+                        <i data-lucide="book-open" style="margin-right: 0.75rem; width: 20px;"></i>
+                        Recursos
+                    </a>
+                </nav>
+
+                <p class="panel-title">NOTIFICACIONES</p>
+                <div class="notification-panel">
+                    <div class="notification-card unread">
+                        <div class="noti-type">Nueva respuesta del especialista</div>
+                        <div class="noti-subject">Bloqueo en exámenes</div>
+                        <div class="noti-time">Hace 2 min</div>
+                    </div>
+                    <div class="notification-card">
+                        <div class="noti-type">Nueva respuesta del especialista</div>
+                        <div class="noti-subject">Ansiedad social en el campus</div>
+                        <div class="noti-time">Hace 1 hora</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-profile-mini">
+                    <div class="avatar light-purple-avatar"></div>
+                    <div class="user-info">
+                        <div class="user-name">Anónimo_4821</div>
+                        <div class="user-role">Estudiante</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================
+             CONTENIDO CENTRAL DE LA BIBLIOTECA
+             ========================================= -->
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="spacer"></div>
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i data-lucide="bell" style="width: 22px; height: 22px;"></i>
+                        <div class="notification-dot"></div>
+                    </div>
+                    <span class="vertical-divider"></span>
+                    <div class="status-badge">
+                        Estado: <strong>Protegido</strong>
+                    </div>
+                </div>
+            </header>
+
+            <section style="margin-bottom: 1.5rem;">
+                <h2 style="font-size: 20px; font-weight: 700; color: var(--on-background); margin-bottom: 0.5rem;">Biblioteca de Bienestar</h2>
+                <p style="font-size: 15px; color: var(--on-surface-variant);">Encuentra herramientas y guías prácticas para cuidar tu salud mental.</p>
+            </section>
+
+            <!-- Buscador -->
+            <div class="search-container">
+                <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                <input type="text" placeholder="Buscar herramientas...">
+            </div>
+
+            <!-- Filtros redondos -->
+            <div class="filter-tabs">
+                <button class="tab-btn active">Todos</button>
+                <button class="tab-btn">Ansiedad</button>
+                <button class="tab-btn">Estrés</button>
+                <button class="tab-btn">Depresión</button>
+                <button class="tab-btn">Soledad</button>
+            </div>
+
+            <!-- Sección de Tarjetas en Fila Horizontal -->
+            <section class="resources-grid">
+                
+                <!-- Tarjeta 1: Guía Práctica -->
+                <article class="resource-card">
+                    <div class="card-banner bg-purple-card">
+                        <i data-lucide="book-open" style="width: 40px; height: 40px;"></i>
+                    </div>
+                    <div class="card-details">
+                        <span class="card-type type-blue">Guía Práctica</span>
+                        <h4>Manejo de Ansiedad</h4>
+                        <p>Técnicas de respiración y control de pánico.</p>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: Audio Guía -->
+                <article class="resource-card">
+                    <div class="card-banner bg-teal-card">
+                        <i data-lucide="smile" style="width: 40px; height: 40px;"></i>
+                    </div>
+                    <div class="card-details">
+                        <span class="card-type type-teal">Audio</span>
+                        <h4>Meditación Guiada</h4>
+                        <p>10 minutos para reconectar con el presente.</p>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: Informativo -->
+                <article class="resource-card">
+                    <div class="card-banner bg-orange-card">
+                        <i data-lucide="alert-triangle" style="width: 40px; height: 40px;"></i>
+                    </div>
+                    <div class="card-details">
+                        <span class="card-type type-orange">Informativo</span>
+                        <h4>Signos de Depresión</h4>
+                        <p>Cómo identificar señales de alerta en ti o amigos.</p>
+                    </div>
+                </article>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Botón flotante de pánico abajo a la derecha -->
+    <button class="fab-emergency">
+        <i data-lucide="heart" style="width: 16px; height: 16px; fill: currentColor;"></i>
+        Ayuda inmediata
+    </button>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

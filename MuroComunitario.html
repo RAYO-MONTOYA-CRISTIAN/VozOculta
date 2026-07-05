@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOZOCULTA - Ecosistema Estudiantil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Muro.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Control de visibilidad para el cambio de pantallas */
+        .view-section {
+            display: none;
+            width: 100%;
+        }
+        .view-section.active-view {
+            display: block;
+        }
+
+        /* --- MENÚ DE 3 PUNTOS Y REPORTE --- */
+        .post-header-actions {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .options-trigger {
+            background: none;
+            border: none;
+            color: var(--outline-variant);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .options-trigger:hover {
+            background-color: var(--surface-container-low);
+            color: var(--on-background);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--surface);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-default);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            z-index: 10;
+            min-width: 120px;
+            padding: 0.25rem 0;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: none;
+            background: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+        }
+        .dropdown-item:hover {
+            background-color: #f1f4fb;
+        }
+        .dropdown-item.delete-item {
+            color: #d32f2f;
+        }
+        .dropdown-item.delete-item:hover {
+            background-color: #ffebee;
+        }
+        .btn-report-post {
+            background: none;
+            border: none;
+            color: var(--outline-variant);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .btn-report-post:hover {
+            color: #d32f2f;
+        }
+
+        .reaction-pill.user-reacted {
+            background-color: var(--primary-container) !important;
+            color: var(--primary) !important;
+            border: 1px solid var(--primary);
+        }
+
+        /* --- 🆕 ESTILOS DEL MENÚ DESPLEGABLE DE LA TUERCA (LOGOUT) --- */
+        .settings-container-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .settings-popup-menu {
+            display: none;
+            position: absolute;
+            bottom: 110%; /* Se despliega hacia arriba de la tuerca */
+            right: 0;
+            background-color: var(--surface);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-default);
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+            z-index: 50;
+            min-width: 140px;
+            padding: 0.25rem 0;
+        }
+        .settings-popup-menu.show {
+            display: block;
+        }
+        .settings-popup-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            color: #d32f2f;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .settings-popup-item:hover {
+            background-color: #ffebee;
+        }
+
+        /* --- ESTILOS DE PANTALLA: MIS CONSULTAS --- */
+        .consultas-container {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+            align-items: start;
+        }
+        .consulta-form-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .form-title { font-size: 16px; font-weight: 700; color: var(--on-background); margin-bottom: 0.5rem; }
+        .form-desc { font-size: 13px; color: var(--on-surface-variant); line-height: 1.5; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--on-background); margin-bottom: 0.5rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.8rem 1rem; border: none; border-radius: var(--radius-default);
+            background-color: #eff4ff; outline: none; font-size: 14px; color: var(--on-background); font-family: var(--font-main);
+        }
+        .form-group textarea { resize: none; height: 140px; }
+        .btn-send-query {
+            width: 100%; padding: 0.9rem; background-color: var(--primary); color: white; border: none;
+            border-radius: var(--radius-default); font-size: 14px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background 0.2s;
+        }
+        .btn-send-query:hover { background-color: #2a46a4; }
+        .historial-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .historial-header h3 { font-size: 18px; font-weight: 700; color: var(--on-background); }
+        .total-badge { background-color: #e7ebfb; color: var(--primary); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+        .history-list { display: flex; flex-direction: column; gap: 1.25rem; }
+        .query-card { background-color: var(--surface); border-radius: var(--radius-xl); border: 1px solid rgba(0, 0, 0, 0.05); padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01); }
+        .query-card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .query-icon-wrapper { width: 40px; height: 40px; border-radius: var(--radius-default); background-color: #eaf2ed; color: #1d695f; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .query-icon-wrapper.pending-bg { background-color: #f1f4fb; color: var(--on-surface-variant); }
+        .query-info-meta { flex: 1; }
+        .query-info-meta h4 { font-size: 15px; font-weight: 700; color: var(--on-background); display: inline-flex; align-items: center; gap: 0.5rem; }
+        .dot-unread { width: 6px; height: 6px; background-color: #ba1a1a; border-radius: 50%; }
+        .query-date { font-size: 12px; color: var(--on-surface-variant); margin-top: 2px; }
+        .status-chip { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+        .status-chip.responded { background-color: #e2f3f0; color: #1d695f; }
+        .status-chip.pending { background-color: #f1f4fb; color: var(--on-surface-variant); }
+        .specialist-reply-box { background-color: #f8f9fa; border-radius: var(--radius-lg); padding: 1.25rem; border-left: 3px solid #1d695f; margin-top: 0.5rem; }
+        .reply-header-label { font-size: 12px; font-weight: 700; color: #1d695f; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+        .reply-text { font-size: 14px; font-style: italic; color: var(--on-background); line-height: 1.5; margin-bottom: 0.75rem; }
+        .view-chat-link { font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+        .view-chat-link:hover { text-decoration: underline; }
+
+        /* --- VENTANA EMERGENTE (MODAL CHAT VINCULADO) --- */
+        .chat-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            align-items: center; justify-content: center;
+        }
+        .chat-modal-overlay.show-modal { display: flex; }
+        .chat-modal-box {
+            background-color: var(--surface);
+            width: 100%; max-width: 480px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex; flex-direction: column;
+            max-height: 85vh;
+        }
+        .modal-chat-header {
+            background-color: var(--primary); color: white;
+            padding: 1.25rem; display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-chat-title-area { display: flex; align-items: center; gap: 0.75rem; }
+        .modal-chat-avatar { width: 36px; height: 36px; border-radius: 50%; background-color: rgba(255,255,255,0.2); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .modal-chat-header h4 { font-size: 15px; font-weight: 700; }
+        .modal-chat-header p { font-size: 11px; opacity: 0.8; }
+        .close-modal-btn { background: none; border: none; color: white; cursor: pointer; display: flex; align-items: center; }
+        .modal-chat-body {
+            padding: 1.25rem; background-color: #f4f6fa;
+            overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; flex: 1;
+        }
+        .bubble-msg { max-width: 80%; padding: 0.8rem 1rem; border-radius: var(--radius-lg); font-size: 13px; line-height: 1.4; }
+        .bubble-msg.msg-student {
+            background-color: var(--primary); color: white;
+            align-self: flex-end; border-bottom-right-radius: 2px;
+        }
+        .bubble-msg.msg-specialist {
+            background-color: white; color: var(--on-background);
+            align-self: flex-start; border-bottom-left-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .msg-time { display: block; font-size: 10px; margin-top: 4px; text-align: right; opacity: 0.6; }
+        .bubble-msg.msg-student .msg-time { color: #e0e6ff; }
+        .modal-chat-footer {
+            padding: 1rem; background-color: white;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            display: flex; gap: 0.5rem; align-items: center;
+        }
+        .modal-chat-footer input {
+            flex: 1; padding: 0.75rem 1rem; border: none; background-color: #eff2f8;
+            border-radius: var(--radius-default); outline: none; font-size: 13px;
+        }
+
+        /* --- ESTILOS DE PANTALLA: RECURSOS --- */
+        .search-container { position: relative; max-width: 400px; margin-top: 1.5rem; margin-bottom: 1.5rem; }
+        .search-container input { width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: none; border-radius: var(--radius-default); background-color: #f1f4fb; outline: none; font-size: 14px; color: var(--on-background); }
+        .search-container i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--on-surface-variant); }
+        .filter-tabs { display: flex; gap: 0.75rem; margin-bottom: 2rem; }
+        .tab-btn { border: none; padding: 0.6rem 1.25rem; border-radius: 9999px; font-weight: 600; font-size: 13px; cursor: pointer; background-color: #f1f4fb; color: var(--on-surface-variant); transition: all 0.2s; }
+        .tab-btn.active { background-color: var(--primary); color: white; }
+        .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; width: 100%; }
+        .resource-card { background-color: var(--surface); border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); border: 1px solid rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; }
+        .card-banner { height: 160px; display: flex; align-items: center; justify-content: center; }
+        .bg-purple-card { background-color: #e8ddff; color: #3355c6; }
+        .bg-teal-card { background-color: #e2f3f0; color: #1d695f; }
+        .bg-orange-card { background-color: #fff1f1; color: #d32f2f; }
+        .card-details { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+        .card-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .type-blue { color: #3355c6; }
+        .type-teal { color: #1d695f; }
+        .type-orange { color: #d32f2f; }
+        .card-details h4 { font-size: 16px; font-weight: 700; color: var(--on-background); }
+        .card-details p { font-size: 13px; color: var(--on-surface-variant); line-height: 1.5; }
+    </style>
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <h1 class="brand-title-sidebar">VOZOCULTA</h1>
+                <nav class="main-nav">
+                    <a href="#" class="nav-item active" id="nav-muro-btn" data-target="section-muro">
+                        <span class="icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </span>
+                        Muro Comunitario
+                    </a>
+                    <a href="#" class="nav-item" id="nav-consultas-btn" data-target="section-consultas">
+                        <span class="icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path><circle cx="12" cy="12" r="4"></circle></svg>
+                        </span>
+                        Mis Consultas
+                        <span class="badge">1</span>
+                    </a>
+                    <a href="#" class="nav-item" id="nav-recursos-btn" data-target="section-recursos">
+                        <span class="icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        </span>
+                        Recursos
+                    </a>
+                </nav>
+
+                <div class="notifications-panel">
+                    <h3 class="panel-title">NOTIFICACIONES</h3>
+                    <div class="notification-card unread" style="cursor: pointer;" onclick="irANotificacion()">
+                        <p class="noti-type">Nueva respuesta del especialista</p>
+                        <p class="noti-subject">Bloqueo en exámenes</p>
+                        <span class="noti-time">Hace 2 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-profile-mini">
+                    <div class="avatar blue-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name">Anónimo_4821</p>
+                        <p class="user-role">Estudiante</p>
+                    </div>
+                    
+                    <div class="settings-container-wrapper">
+                        <span class="icon settings-icon" style="cursor: pointer; color: var(--on-surface-variant); margin-right: 0;" onclick="toggleSettingsMenu(event)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </span>
+                        <div id="settings-popup" class="settings-popup-menu">
+                            <a href="index.html" class="settings-popup-item">
+                                <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+                                Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="breadcrumb" id="current-breadcrumb">Muro Comunitario</span>
+                <div class="top-bar-actions">
+                    <span class="icon notification-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="notification-dot"></span>
+                    </span>
+                    <div class="vertical-divider"></div>
+                    <span class="status-badge">Estado: <strong>Protegido</strong></span>
+                </div>
+            </header>
+
+            <div id="section-muro" class="view-section active-view">
+                <section class="hero-header">
+                    <div class="filter-tabs" style="display: flex; gap: 15px; margin: 20px 0; justify-content: center;">
+    <button id="btn-global" class="tab-btn active" onclick="filtrarMuro('global')" style="padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer; background: #e0e7ff; color: #4338ca;">Global</button>
+    <button id="btn-mis" class="tab-btn" onclick="filtrarMuro('mis')" style="padding: 10px 20px; border-radius: 20px; border: none; cursor: pointer; background: #f3f4f6;">Mis Publicaciones</button>
+</div>
+                    <h2>Tu espacio seguro</h2>
+                    <p>Comparte sin miedo, escucha con el corazón.</p>
+                </section>
+                
+                <section class="post-creator">
+                    <div class="creator-input-area">
+                        <div class="avatar light-purple-avatar"></div>
+                        <textarea id="new-post-text" placeholder="¿Cómo te sientes hoy?"></textarea>
+                    </div>
+                    <div class="creator-actions">
+                        <div class="category-select">
+                            <span>Categoría:</span>
+                            <select id="new-post-category">
+                                <option value="Ansiedad">Ansiedad</option>
+                                <option value="Estrés">Estrés</option>
+                                <option value="Académico">Académico</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary small-btn" onclick="crearPublicacion()">Publicar</button>
+                    </div>
+                </section> 
+                
+
+
+                
+
+                <section class="feed" id="live-posts-feed">
+                    <article class="post-card" id="post-seed-1">
+                        <div class="post-header">
+                            <div class="post-meta">
+                                <div class="avatar purple-avatar"></div>
+                                <div>
+                                    <p class="post-author">Anónimo_4821 <span class="tag-tu">TÚ</span></p>
+                                    <p class="post-time">Hace 5 minutos • <span class="text-blue post-cat-label">Ansiedad</span></p>
+                                </div>
+                            </div>
+                            <div class="post-header-actions">
+                                <button class="options-trigger" onclick="toggleDropdown(event, 'menu-seed-1')">
+                                    <i data-lucide="more-vertical" style="width: 20px; height: 20px;"></i>
+                                </button>
+                                <div id="menu-seed-1" class="dropdown-menu">
+                                    <button class="dropdown-item" onclick="editarPublicacion('post-seed-1')"><i data-lucide="edit-2" style="width: 14px;"></i> Editar</button>
+                                    <button class="dropdown-item delete-item" onclick="eliminarPublicacion('post-seed-1')"><i data-lucide="trash-2" style="width: 14px;"></i> Eliminar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <p class="post-content-text">Siento mucha presión por los finales. Me cuesta concentrarme y tengo miedo de fallar. ¿Alguien tiene algún tip de respiración?</p>
+                        </div>
+                        <div class="post-reactions">
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">🫂</span> Abrazo <span class="count">12</span></button>
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">👂</span> Te escucho <span class="count">8</span></button>
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">💪</span> Mucha fuerza <span class="count">15</span></button>
+                        </div>
+                        <div class="post-comments">
+                            <p class="comments-count">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                <span class="comment-number-span">1</span> comentario
+                            </p>
+                            <div class="comments-list-wrapper">
+                                <div class="comment-item">
+                                    <div class="avatar small-avatar">M_C</div>
+                                    <div class="comment-content">
+                                        <p class="comment-author" style="font-size: 13px; font-weight: 600;">Mente_Calma</p>
+                                        <p class="comment-text" style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">Intenta la técnica 4-7-8, a mí me ayuda mucho cuando me bloqueo.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-input-area" style="margin-top: 1rem; border-top: 1px solid rgba(0,0,0,0.03); padding-top: 1rem;">
+                                <div class="avatar small-avatar" style="background-color: #6b8afe; color: white;">A4</div>
+                                <input type="text" class="custom-reply-input" placeholder="Escribir un comentario de apoyo..." style="width: 100%; margin-left: 0.5rem;" onkeypress="detectarEnterComentario(event, this)">
+                                <button style="background: none; border: none; color: var(--primary); cursor: pointer;" onclick="agregarComentarioManual(this)"><i data-lucide="send" style="width: 18px;"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="post-card">
+                        <div class="post-header">
+                            <div class="post-meta">
+                                <div class="avatar blue-avatar" style="background-color: #d3e4fe; color: var(--primary);">94</div>
+                                <div>
+                                    <p class="post-author">Anónimo_9422</p>
+                                    <p class="post-time">Hace 1 hora • <span class="text-blue">Estrés</span></p>
+                                </div>
+                            </div>
+                            <div class="post-header-actions">
+                                <button class="btn-report-post" onclick="alert('Publicación bajo revisión de los moderadores.');">
+                                    <i data-lucide="flag" style="width: 16px; height: 16px;"></i> Reportar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <p>No sé cómo balancear el trabajo de medio tiempo con las tareas de la universidad, siento que el día no me alcanza y no estoy durmiendo nada.</p>
+                        </div>
+                        <div class="post-reactions">
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">🫂</span> Abrazo <span class="count">4</span></button>
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">👂</span> Te escucho <span class="count">7</span></button>
+                            <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">💪</span> Mucha fuerza <span class="count">2</span></button>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <div id="section-consultas" class="view-section">
+                <div class="consultas-container">
+                    <section class="consulta-form-card">
+                        <h3 class="form-title">Nueva Consulta</h3>
+                        <p class="form-desc">Tu consulta será enviada a un psicólogo capacitado de forma 100% anónima.</p>
+                        <form id="registro-consulta-form" onsubmit="registrarNuevaConsulta(event)">
+                            <div class="form-group">
+                                <label for="asunto">Asunto</label>
+                                <input type="text" id="asunto" placeholder="Ej: Manejo de estrés antes de exponer" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="detalle">Detalle de tu situación</label>
+                                <textarea id="detalle" placeholder="Describe brevemente cómo te sientes..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-send-query">Enviar Consulta</button>
+                        </form>
+                    </section>
+
+                    <section class="history-section">
+                        <div class="historial-header">
+                            <h3>Historial de Consultas</h3>
+                            <span class="total-badge" id="consulta-counter-badge">Total: 2</span>
+                        </div>
+                        <div class="history-list" id="live-consultas-list">
+                            <article class="query-card">
+                                <div class="query-card-top">
+                                    <div class="query-icon-wrapper"><i data-lucide="message-square-text" style="width: 20px; height: 20px;"></i></div>
+                                    <div class="query-info-meta">
+                                        <h4>Bloqueo en exámenes <span class="dot-unread"></span></h4>
+                                        <p class="query-date">Consulta realizada el 12 de Octubre</p>
+                                    </div>
+                                    <span class="status-chip responded">RESPONDIDA</span>
+                                </div>
+                                <div class="specialist-reply-box">
+                                    <div class="reply-header-label"><i data-lucide="shield-check" style="width: 14px; height: 14px;"></i> Respuesta del Especialista</div>
+                                    <p class="reply-text">"Hola, es normal sentir esto. Te sugiero probar técnicas de focalización..."</p>
+                                    <a class="view-chat-link" onclick="abrirModalChat()">Ver conversación completa</a>
+                                </div>
+                            </article>
+                            <article class="query-card">
+                                <div class="query-card-top">
+                                    <div class="query-icon-wrapper pending-bg"><i data-lucide="clock" style="width: 20px; height: 20px;"></i></div>
+                                    <div class="query-info-meta">
+                                        <h4>Ansiedad social en el campus</h4>
+                                        <p class="query-date">Consulta realizada hoy, 11:20 AM</p>
+                                    </div>
+                                    <span class="status-chip pending">PENDIENTE</span>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="section-recursos" class="view-section">
+                <section style="margin-bottom: 1.5rem;">
+                    <h2 style="font-size: 20px; font-weight: 700; color: var(--on-background); margin-bottom: 0.5rem;">Biblioteca de Bienestar</h2>
+                    <p style="font-size: 15px; color: var(--on-surface-variant);">Encuentra herramientas y guías prácticas para cuidar tu salud mental.</p>
+                </section>
+                <div class="search-container">
+                    <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                    <input type="text" id="search-resources-input" placeholder="Buscar herramientas..." oninput="filtrarRecursosPorBusqueda()">
+                </div>
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-category="Todos" onclick="filtrarRecursosPorBoton(this)">Todos</button>
+                    <button class="tab-btn" data-category="Ansiedad" onclick="filtrarRecursosPorBoton(this)">Ansiedad</button>
+                    <button class="tab-btn" data-category="Estrés" onclick="filtrarRecursosPorBoton(this)">Estrés</button>
+                    <button class="tab-btn" data-category="Depresión" onclick="filtrarRecursosPorBoton(this)">Depresión</button>
+                    <button class="tab-btn" data-category="Soledad" onclick="filtrarRecursosPorBoton(this)">Soledad</button>
+                </div>
+                <section class="resources-grid" id="container-recursos-cards">
+                    <article class="resource-card" data-cat="Ansiedad">
+                        <div class="card-banner bg-purple-card"><i data-lucide="book-open" style="width: 40px; height: 40px;"></i></div>
+                        <div class="card-details">
+                            <span class="card-type type-blue">Guía Práctica</span>
+                            <h4 class="resource-title">Manejo de Ansiedad</h4>
+                            <p class="resource-desc">Técnicas de respiración y control de pánico.</p>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-cat="Estrés">
+                        <div class="card-banner bg-teal-card"><i data-lucide="smile" style="width: 40px; height: 40px;"></i></div>
+                        <div class="card-details">
+                            <span class="card-type type-teal">Audio</span>
+                            <h4 class="resource-title">Meditación Guiada</h4>
+                            <p class="resource-desc">10 minutes para reconectar con el presente.</p>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-cat="Depresión">
+                        <div class="card-banner bg-orange-card"><i data-lucide="alert-triangle" style="width: 40px; height: 40px;"></i></div>
+                        <div class="card-details">
+                            <span class="card-type type-orange">Informativo</span>
+                            <h4 class="resource-title">Signos de Depresión</h4>
+                            <p class="resource-desc">Cómo identificar señales de alerta en ti o amigos.</p>
+                        </div>
+                    </article>
+                    <article class="resource-card" data-cat="Soledad">
+                        <div class="card-banner bg-purple-card" style="background-color: #e2f0fd; color: #1a56db;"><i data-lucide="users" style="width: 40px; height: 40px;"></i></div>
+                        <div class="card-details">
+                            <span class="card-type" style="color: #1a56db;">Taller</span>
+                            <h4 class="resource-title">Superar el Aislamiento</h4>
+                            <p class="resource-desc">Pautas efectivas para conectar y hacer amigos en el campus.</p>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </main>
+
+        <button class="fab-emergency" onclick="alert('Conectando con la Línea de Emergencia...');">
+            <span class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M3.3 17l17.4-10"></path><path d="M3.3 7l17.4 10"></path></svg>
+            </span>
+            Ayuda inmediata
+        </button>
+    </div>
+
+    <div id="chat-modal" class="chat-modal-overlay">
+        <div class="chat-modal-box">
+            <div class="modal-chat-header">
+                <div class="modal-chat-title-area">
+                    <div class="modal-chat-avatar">Dr</div>
+                    <div>
+                        <h4>Dr. Alejandro Flores</h4>
+                        <p>Especialista en Psicología Cognitiva</p>
+                    </div>
+                </div>
+                <button class="close-modal-btn" onclick="cerrarModalChat()">
+                    <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+            <div class="modal-chat-body" id="modal-chat-messages">
+                <div class="bubble-msg msg-student">Hola doctor, últimamente me bloqueo por completo antes de empezar un examen importante. Siento que me falta el aire y me olvido de todo.<span class="msg-time">12 Oct • 09:15 AM</span></div>
+                <div class="bubble-msg msg-specialist">Hola. Es una respuesta común ante altos niveles de estrés académico. Lo que experimentas es un secuestro emocional por ansiedad.<span class="msg-time">12 Oct • 10:30 AM</span></div>
+                <div class="bubble-msg msg-specialist">Te sugiero que antes de voltear la hoja del examen, apliques la técnica de focalización 4-7-8 por tres ciclos y lleves un amuleto pequeño en tu mano para conectarte con el presente. ¿Has intentado regular tus horas de sueño el día previo?<span class="msg-time">12 Oct • 10:32 AM</span></div>
+                <div class="bubble-msg msg-student">La verdad no, me quedo repasando hasta las 3 AM por miedo a olvidar. Voy a intentar dormir más y usar la respiración. ¡Muchas gracias!<span class="msg-time">12 Oct • 11:05 AM</span></div>
+            </div>
+            <div class="modal-chat-footer">
+                <input type="text" id="modal-input-reply" placeholder="Escribe un mensaje de seguimiento de forma segura..." onkeypress="if(event.key === 'Enter') enviarMensajeChat()">
+                <button style="background:none; border:none; color:var(--primary); cursor:pointer;" onclick="enviarMensajeChat()"><i data-lucide="send" style="width: 18px;"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalConsultas = 2;
+        let categoriaActualRecursos = "Todos";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            lucide.createIcons();
+
+            // Navegación lateral SPA
+            const navItems = document.querySelectorAll(".main-nav .nav-item");
+            const sections = document.querySelectorAll(".view-section");
+            const breadcrumb = document.getElementById("current-breadcrumb");
+
+            navItems.forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    navItems.forEach(nav => nav.classList.remove("active"));
+                    this.classList.add("active");
+
+                    const targetSectionId = this.getAttribute("data-target");
+                    sections.forEach(section => section.classList.remove("active-view"));
+                    document.getElementById(targetSectionId).classList.add("active-view");
+
+                    breadcrumb.textContent = this.textContent.trim().replace(/\n/g, '').replace(/\s+/g, ' ');
+                });
+            });
+
+            // Cerrar menús al hacer clic afuera
+            window.addEventListener("click", function(e) {
+                document.querySelectorAll(".dropdown-menu").forEach(d => d.classList.remove("show"));
+                document.querySelectorAll(".settings-popup-menu").forEach(s => s.classList.remove("show"));
+                
+                const modal = document.getElementById("chat-modal");
+                if (e.target === modal) {
+                    cerrarModalChat();
+                }
+            });
+        });
+
+        // --- 🆕 OPERATORIA DE LA TUERCA DE LOGOUT ---
+        function toggleSettingsMenu(event) {
+            event.stopPropagation(); // Evita que se cierre por el click listener global
+            const popup = document.getElementById("settings-popup");
+            popup.classList.toggle("show");
+        }
+
+        function irANotificacion() {
+            const btnConsultas = document.getElementById("nav-consultas-btn");
+            const navItems = document.querySelectorAll(".main-nav .nav-item");
+            const sections = document.querySelectorAll(".view-section");
+            const breadcrumb = document.getElementById("current-breadcrumb");
+
+            navItems.forEach(nav => nav.classList.remove("active"));
+            btnConsultas.classList.add("active");
+
+            sections.forEach(section => section.classList.remove("active-view"));
+            document.getElementById("section-consultas").classList.add("active-view");
+
+            breadcrumb.textContent = "Mis Consultas";
+            abrirModalChat();
+        }
+
+        function filtrarRecursosPorBoton(botonPulsado) {
+            const todosLosBotones = document.querySelectorAll(".filter-tabs .tab-btn");
+            todosLosBotones.forEach(btn => btn.classList.remove("active"));
+            botonPulsado.classList.add("active");
+            categoriaActualRecursos = botonPulsado.getAttribute("data-category");
+            aplicarFiltrosCombinadosRecursos();
+        }
+
+        function filtrarRecursosPorBusqueda() {
+            aplicarFiltrosCombinadosRecursos();
+        }
+
+        function aplicarFiltrosCombinadosRecursos() {
+            const textoBusqueda = document.getElementById("search-resources-input").value.toLowerCase().trim();
+            const tarjetas = document.querySelectorAll("#container-recursos-cards .resource-card");
+
+            tarjetas.forEach(tarjeta => {
+                const categoriaTarjeta = tarjeta.getAttribute("data-cat");
+                const titulo = tarjeta.querySelector(".resource-title").textContent.toLowerCase();
+                const descripcion = tarjeta.querySelector(".resource-desc").textContent.toLowerCase();
+                const cumpleCategoria = (categoriaActualRecursos === "Todos" || categoriaTarjeta === categoriaActualRecursos);
+                const cumpleBusqueda = (titulo.includes(textoBusqueda) || descripcion.includes(textoBusqueda));
+
+                if (cumpleCategoria && cumpleBusqueda) {
+                    tarjeta.style.display = "flex";
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+        }
+
+        function toggleDropdown(event, menuId) {
+            event.stopPropagation();
+            const targetMenu = document.getElementById(menuId);
+            document.querySelectorAll(".dropdown-menu").forEach(m => {
+                if(m.id !== menuId) m.classList.remove("show");
+            });
+            targetMenu.classList.toggle("show");
+        }
+
+        function alternarReaccion(boton) {
+            const spanContador = boton.querySelector(".count");
+            let valorActual = parseInt(spanContador.textContent);
+            if(boton.classList.contains("user-reacted")) {
+                boton.classList.remove("user-reacted");
+                spanContador.textContent = valorActual - 1;
+            } else {
+                boton.classList.add("user-reacted");
+                spanContador.textContent = valorActual + 1;
+            }
+        }
+
+        document.querySelectorAll(".custom-reply-input").forEach(input => {
+            input.addEventListener("keypress", function(e) {
+                if(e.key === "Enter") {
+                    detectarEnterComentario(e, this);
+                }
+            });
+        });
+
+        function detectarEnterComentario(event, inputElement) {
+            procesarNuevoComentario(inputElement);
+        }
+
+        function agregarComentarioManual(botonElement) {
+            const inputElement = botonElement.parentElement.querySelector(".custom-reply-input");
+            procesarNuevoComentario(inputElement);
+        }
+
+        function procesarNuevoComentario(inputField) {
+            const textoComentario = inputField.value.trim();
+            if(textoComentario === "") return;
+
+            const postCard = inputField.closest(".post-card");
+            const listaComentarios = postCard.querySelector(".comments-list-wrapper");
+            
+            const nuevoComentario = document.createElement("div");
+            nuevoComentario.className = "comment-item";
+            nuevoComentario.innerHTML = `
+                <div class="avatar small-avatar" style="background-color: #e8ddff; color: #3355c6;">A_4</div>
+                <div class="comment-content">
+                    <p class="comment-author" style="font-size: 13px; font-weight: 600;">Anónimo_4821 <span style="font-size:10px; color:var(--primary); font-weight:normal; margin-left:4px;">(TÚ)</span></p>
+                    <p class="comment-text" style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">${textoComentario}</p>
+                </div>
+            `;
+            listaComentarios.appendChild(nuevoComentario);
+            
+            const spanNumero = postCard.querySelector(".comment-number-span");
+            let cantidadActual = parseInt(spanNumero.textContent);
+            spanNumero.textContent = cantidadActual + 1;
+            inputField.value = "";
+        }
+
+        function crearPublicacion() {
+            const texto = document.getElementById("new-post-text").value.trim();
+            const categoria = document.getElementById("new-post-category").value;
+            if (texto === "") return;
+            
+            const feed = document.getElementById("live-posts-feed");
+            const nuevoId = "post-" + Date.now();
+            const menuId = "menu-" + Date.now();
+
+            const nuevaTarjeta = document.createElement("article");
+            nuevaTarjeta.className = "post-card my-post";
+            nuevaTarjeta.id = nuevoId;
+            nuevaTarjeta.innerHTML = `
+                <div class="post-header">
+                    <div class="post-meta">
+                        <div class="avatar purple-avatar"></div>
+                        <div>
+                            <p class="post-author">Anónimo_4821 <span class="tag-tu">TÚ</span></p>
+                            <p class="post-time">Hace un momento • <span class="text-blue post-cat-label">${categoria}</span></p>
+                        </div>
+                    </div>
+                    <div class="post-header-actions">
+                        <button class="options-trigger" onclick="toggleDropdown(event, '${menuId}')"><i data-lucide="more-vertical" style="width:20px;"></i></button>
+                        <div id="${menuId}" class="dropdown-menu">
+                            <button class="dropdown-item" onclick="editarPublicacion('${nuevoId}')"><i data-lucide="edit-2" style="width:14px;"></i> Editar</button>
+                            <button class="dropdown-item delete-item" onclick="eliminarPublicacion('${nuevoId}')"><i data-lucide="trash-2" style="width:14px;"></i> Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-body"><p class="post-content-text">${texto}</p></div>
+                <div class="post-reactions">
+                    <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">🫂</span> Abrazo <span class="count">0</span></button>
+                    <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">👂</span> Te escucho <span class="count">0</span></button>
+                    <button class="reaction-pill" onclick="alternarReaccion(this)"><span class="emoji">💪</span> Mucha fuerza <span class="count">0</span></button>
+                </div>
+            `;
+            feed.insertBefore(nuevaTarjeta, feed.firstChild);
+            document.getElementById("new-post-text").value = "";
+            lucide.createIcons();
+        }
+
+        function editarPublicacion(postId) {
+            const tarjeta = document.getElementById(postId);
+            const parrafoTexto = tarjeta.querySelector(".post-content-text");
+            const nuevoTexto = prompt("Edita tu publicación segura:", parrafoTexto.textContent);
+            if (nuevoTexto) parrafoTexto.textContent = nuevoTexto.trim();
+        }
+
+        function eliminarPublicacion(postId) {
+            if (confirm("¿Deseas eliminar esta publicación?")) document.getElementById(postId).remove();
+        }
+
+        function registrarNuevaConsulta(event) {
+            event.preventDefault();
+            const asunto = document.getElementById("asunto").value.trim();
+            const historialList = document.getElementById("live-consultas-list");
+            
+            const nuevaConsultaCard = document.createElement("article");
+            nuevaConsultaCard.className = "query-card";
+            nuevaConsultaCard.innerHTML = `
+                <div class="query-card-top">
+                    <div class="query-icon-wrapper pending-bg"><i data-lucide="clock" style="width: 24px;"></i></div>
+                    <div class="query-info-meta"><h4>${asunto}</h4><p class="query-date">Consulta realizada ahora mismo</p></div>
+                    <span class="status-chip pending">PENDIENTE</span>
+                </div>
+            `;
+            historialList.insertBefore(nuevaConsultaCard, historialList.firstChild);
+            totalConsultas++;
+            document.getElementById("consulta-counter-badge").textContent = "Total: " + totalConsultas;
+            document.getElementById("registro-consulta-form").reset();
+            lucide.createIcons();
+        }
+
+        function abrirModalChat() {
+            document.getElementById("chat-modal").classList.add("show-modal");
+            const chatBody = document.getElementById("modal-chat-messages");
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function cerrarModalChat() { document.getElementById("chat-modal").classList.remove("show-modal"); }
+
+        function enviarMensajeChat() {
+            const input = document.getElementById("modal-input-reply");
+            const texto = input.value.trim();
+            if(texto === "") return;
+            const chatBody = document.getElementById("modal-chat-messages");
+            const burbuja = document.createElement("div");
+            burbuja.className = "bubble-msg msg-student";
+            burbuja.innerHTML = `${texto}<span class="msg-time">Hoy • Ahora</span>`;
+            chatBody.appendChild(burbuja);
+            input.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+         function filtrarMuro(tipo) {
+    const posts = document.querySelectorAll('.post-card');
+    const btnGlobal = document.getElementById('btn-global');
+    const btnMis = document.getElementById('btn-mis');
+
+    if (tipo === 'global') {
+        posts.forEach(post => post.style.display = 'block');
+        btnGlobal.style.background = '#e0e7ff';
+        btnGlobal.style.color = '#4338ca';
+        btnMis.style.background = '#f3f4f6';
+        btnMis.style.color = '#4b5563';
+    } else {
+        posts.forEach(post => {
+            // Muestra solo si tiene la clase 'my-post'
+            post.style.display = post.classList.contains('my-post') ? 'block' : 'none';
+        });
+        btnMis.style.background = '#e0e7ff';
+        btnMis.style.color = '#4338ca';
+        btnGlobal.style.background = '#f3f4f6';
+        btnGlobal.style.color = '#4b5563';
+    }
+}
+     
+    </script>
+</body>
+</html>

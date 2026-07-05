@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VozOculta - Recuperar Acceso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Login.css">
+</head>
+
+<body class="login-body">
+    <div class="atmospheric-blob blob-purple"></div>
+    <main class="login-layout">
+        
+        <section class="hero-section">
+            <h1 class="brand-title">VOZOCULTA</h1>
+            <p class="brand-subtitle">
+                Tu espacio seguro para la salud mental universitaria. Expresa, consulta y sana sin el peso del juicio.
+            </p>
+            <div class="hero-image-container">
+                <img src="Recursos/img1.jpg" alt="Paisaje tranquilo de VozOculta" class="hero-img">
+                <div class="image-overlay">
+                    <p>Únete a estudiantes en busca de equilibrio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="login-card">
+                
+                <a href="index.html" class="back-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Volver al login
+                </a>
+
+                <h2>Recuperar acceso</h2>
+                <p class="card-subtitle" style="margin-bottom: 2rem;">Te enviaremos un enlace seguro a tu correo institucional.</p>
+                
+                <form action="#" method="POST" class="login-form">
+                    <div class="input-group">
+                        <label for="email">Correo Institucional</label>
+                        <div class="input-wrapper">
+                            <span class="icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" placeholder="" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 0.5rem;">Enviar enlace de recuperación</button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

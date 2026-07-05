@@ -1,0 +1,152 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VozOculta - Registro Seguro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Login.css">
+</head>
+
+<body class="login-body">
+    <div class="atmospheric-blob blob-purple"></div>
+    <main class="login-layout">
+
+        <section class="hero-section">
+            <h1 class="brand-title">VOZOCULTA</h1>
+            <p class="brand-subtitle">
+                Tu espacio seguro para la salud mental universitaria. Expresa, consulta y sana sin el peso del juicio.
+            </p>
+
+            <div class="privacy-card">
+                <div class="privacy-header">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <h3>Privacidad Blindada</h3>
+                </div>
+                <p>Tu identidad real está <strong>100% protegida</strong>. Nadie, ni siquiera los especialistas, verán
+                    tus datos personales. Usamos encriptación para tu tranquilidad.</p>
+            </div>
+
+            <div class="hero-image-container" style="height: 160px; margin-top: 1.5rem;">
+                <img src="Recursos/img1.jpg" alt="Paisaje tranquilo de VozOculta" class="hero-img">
+                <div class="image-overlay">
+                    <p>Únete a estudiantes en busca de equilibrio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="login-card">
+                <h2>Comienza tu viaje</h2>
+                <p class="card-subtitle">Regístrate usando tu correo institucional.</p>
+
+                <form action="MuroComunitario.html" method="GET" class="login-form">
+                    <div class="input-group">
+                        <label for="email">Correo Institucional</label>
+                        <div class="input-wrapper">
+                            <span class="icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" placeholder="ejemplo@universidad.edu.pe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <div class="input-wrapper">
+                            <span class="icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="password" placeholder="Mínimo 8 caracteres" required>
+                        </div>
+                    </div>
+
+                    <div class="alias-box">
+                        <div class="alias-header">
+                            <span class="alias-label">IDENTIDAD EN VOZOCULTA</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-20z"></path>
+                                <circle cx="8" cy="11" r="1"></circle>
+                                <circle cx="16" cy="11" r="1"></circle>
+                            </svg>
+                        </div>
+                        <div class="alias-display">
+                            <p>Tu alias asignado:</p>
+                            <h3>FénixSilencioso5</h3>
+                        </div>
+                        <div class="alias-actions">
+                            <button type="button" class="btn-outline-small">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg> Generar otro
+                            </button>
+                            <button type="button" class="btn-success-small">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Confirmar Alias
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Acepto que mi identidad real sea confidencial y el uso de un alias.</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Crear Cuenta Segura</button>
+                </form>
+
+                <p class="register-prompt">
+                    ¿Ya tienes cuenta? <a href="index.html" class="register-link">Inicia Sesión</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnGenerar = document.querySelector('.btn-outline-small');
+            const aliasDisplay = document.querySelector('.alias-display h3');
+
+            const sustantivos = ['Fénix', 'Lobo', 'Búho', 'Oso', 'Zorro', 'Halcón', 'Lince', 'Cuervo', 'Tigre', 'Panda'];
+            const adjetivos = ['Silencioso', 'Sereno', 'Valiente', 'Sabio', 'Tranquilo', 'Oculto', 'Ágil', 'Noble', 'Místico', 'Leal'];
+
+            btnGenerar.addEventListener('click', function() {
+                const sustantivoAleatorio = sustantivos[Math.floor(Math.random() * sustantivos.length)];
+                const adjetivoAleatorio = adjetivos[Math.floor(Math.random() * adjetivos.length)];
+                const numeroAleatorio = Math.floor(Math.random() * 99) + 1;
+                const nuevoAlias = `${sustantivoAleatorio}${adjetivoAleatorio}${numeroAleatorio}`;
+
+                aliasDisplay.style.opacity = '0';
+                
+                setTimeout(() => {
+                    aliasDisplay.textContent = nuevoAlias;
+                    aliasDisplay.style.opacity = '1';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+
+</html>

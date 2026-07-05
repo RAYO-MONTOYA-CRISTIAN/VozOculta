@@ -1,0 +1,257 @@
+/* =========================================
+   PANTALLA: GESTIÓN DE USUARIOS
+   (depende de Global.css y Dashboard.css,
+   que ya traen variables, sidebar y top-bar)
+   ========================================= */
+
+/* --- Tarjeta contenedora de la tabla --- */
+.users-card {
+    background-color: var(--surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+
+/* --- Pestañas de filtro (Todos / Estudiantes / Psicólogos / Moderadores) --- */
+.users-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.tab-item {
+    background-color: transparent;
+    border: none;
+    color: var(--on-surface-variant);
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-default);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-item:hover {
+    background-color: var(--surface-container-low);
+}
+
+.tab-item.active {
+    background-color: var(--surface);
+    color: var(--on-background);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--outline-variant);
+}
+
+/* --- Tabla --- */
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.users-table thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--on-surface-variant);
+    padding: 0.85rem 2rem;
+    border-bottom: 1px solid var(--outline-variant);
+    white-space: nowrap;
+}
+
+.users-table thead th.th-actions {
+    text-align: right;
+}
+
+.users-table tbody tr {
+    border-bottom: 1px solid var(--surface-container-low);
+    transition: background-color 0.15s ease;
+}
+
+.users-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background-color: var(--surface-container-low);
+}
+
+.users-table tbody tr.row-sanctioned {
+    background-color: var(--danger-light);
+}
+
+.users-table tbody tr.row-sanctioned:hover {
+    background-color: #fbdcd9;
+}
+
+.users-table tbody td {
+    padding: 1.1rem 2rem;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* --- Celda de usuario (avatar + nombre + email) --- */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.avatar-empty {
+    background-color: var(--surface-container-high);
+    border: 1px dashed var(--outline-variant);
+}
+
+.avatar-psych {
+    background-color: var(--secondary);
+}
+
+.user-cell-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+    color: var(--on-background);
+    font-size: 14px;
+}
+
+.user-name.text-danger {
+    color: var(--danger);
+}
+
+.user-email {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+}
+
+/* --- Badges de rol --- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-student {
+    background-color: var(--primary-container);
+    color: var(--primary);
+}
+
+.badge-psych {
+    background-color: #ece3ff;
+    color: var(--secondary);
+}
+
+.badge-mod {
+    background-color: #fff3d6;
+    color: #b8860b;
+}
+
+/* --- Estado (Activo / Bloqueado) --- */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-active {
+    color: var(--tertiary);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--tertiary);
+}
+
+.status-blocked {
+    background-color: var(--danger-light);
+    color: var(--danger);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-default);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+/* --- Acciones --- */
+.td-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-default);
+    border: 1px solid var(--outline-variant);
+    background-color: var(--surface);
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    margin-left: 0.4rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--surface-container-low);
+}
+
+.icon-btn-primary {
+    color: var(--primary);
+}
+
+.icon-btn-primary:hover {
+    background-color: var(--primary-container);
+}
+
+.icon-btn-danger {
+    color: var(--danger);
+}
+
+.icon-btn-danger:hover {
+    background-color: var(--danger-light);
+}
+
+.btn-unblock {
+    background-color: var(--tertiary);
+    color: white;
+    border: none;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 0.55rem 1.2rem;
+    border-radius: var(--radius-default);
+    cursor: pointer;
+    margin-left: 0.4rem;
+}
+
+.btn-unblock:hover {
+    opacity: 0.9;
+}

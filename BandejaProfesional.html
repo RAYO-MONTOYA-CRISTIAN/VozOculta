@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VozOculta - Panel Profesional Consolidado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/Global.css">
+    <link rel="stylesheet" href="css/Bandeja.css">
+
+    <style>
+        /* Estilos complementarios para asegurar la interactividad visual */
+        .inbox-card { cursor: pointer; transition: all 0.2s; }
+        .inbox-card:hover { background-color: rgba(0,0,0,0.02); }
+        .inbox-card.active { border-left: 4px solid var(--primary); background-color: #f1f4fb; }
+        
+        .chip-responded-style { background-color: #e2f3f0 !important; color: #1d695f !important; }
+        .chip-pending-style { background-color: #f1f4fb !important; color: var(--on-surface-variant) !important; }
+
+        /* Ajuste para que la píldora azul se note que es cliqueable */
+        .pending-pill {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .pending-pill:hover {
+            opacity: 0.85;
+        }
+
+        /* Pequeña zona minimalista para arrastrar archivos sin alterar el diseño */
+        .drag-drop-zone {
+            border: 1px dashed rgba(0, 0, 0, 0.15);
+            border-radius: var(--radius-default);
+            padding: 0.5rem;
+            text-align: center;
+            background-color: #fafafa;
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .drag-drop-zone.dragover {
+            background-color: #e2e7f3;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Botón verde de publicación exacto a tu diseño */
+        .btn-publish-green {
+            width: 100%;
+            padding: 1rem;
+            background-color: #27773d;
+            color: white;
+            border: none;
+            border-radius: var(--radius-default);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .btn-publish-green:hover {
+            background-color: #1e5a29;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- ASIDE / SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-container">
+                    <h1 class="brand-title-sidebar" style="margin-bottom: 0;">VOZOCULTA</h1>
+                    <p style="font-size: 11px; color: var(--on-surface-variant); margin-bottom: 3rem;">Santuario Digital</p>
+                </div>
+
+                <nav class="main-nav">
+                    <a href="#" class="nav-item active">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </span>
+                        GENERAL
+                    </a>
+
+                    <a href="#" class="nav-item">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2+H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        Bandeja Consultas
+                    </a>
+
+                    <a href="#" class="nav-item">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </span>
+                        Biblioteca
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item transparent-btn">
+                    <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg></span> Ajustes
+                </a>
+                <a href="index.html" class="nav-item transparent-btn text-red">
+                    <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg></span> Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content padding-adjusted">
+
+            <header class="pro-top-bar">
+                <div class="pro-top-bar-text">
+                    <h2>Panel Profesional Consolidado</h2>
+                    <p>Gestión de consultas anónimas y biblioteca de recursos terapéuticos.</p>
+                </div>
+                <div class="pro-top-bar-actions">
+                    <!-- Modificado: Añadido onclick="mostrarAlertaNotificaciones()" a la píldora azul de image_299720.png -->
+                    <span class="pending-pill" id="live-pending-counter" onclick="mostrarAlertaNotificaciones()">
+                        <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg></span>
+                        <span id="pending-count-text">3 Pendientes</span>
+                    </span>
+                    <div class="avatar dark-avatar"></div>
+                </div>
+            </header>
+
+            <div class="grid-top">
+
+                <!-- BANDEJA DE ENTRADA -->
+                <section class="inbox-list">
+                    <div class="inbox-header">
+                        <h2>Bandeja de Entrada</h2>
+                        <span class="chip chip-anony">Anónimas</span>
+                    </div>
+
+                    <div class="inbox-card active" id="card-lince" onclick="seleccionarEstudiante('lince')">
+                        <div class="card-top">
+                            <h3 class="author">LinceCalmado99</h3>
+                            <span class="status-text text-red">URGENTE</span>
+                        </div>
+                        <p class="subject">Ansiedad ante exámenes finales</p>
+                        <div class="card-bottom">
+                            <span class="chip chip-pending" id="status-badge-lince">PENDIENTE</span>
+                            <span class="time">10:45 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="inbox-card" id="card-sombra" onclick="seleccionarEstudiante('sombra')">
+                        <div class="card-top">
+                            <h3 class="author">SombraPaz12</h3>
+                            <span class="time">Ayer</span>
+                        </div>
+                        <p class="subject">Dificultad de sueño y estrés</p>
+                        <div class="card-bottom">
+                            <span class="chip chip-pending" id="status-badge-sombra">PENDIENTE</span>
+                        </div>
+                    </div>
+
+                    <div class="inbox-card" id="card-nube" onclick="seleccionarEstudiante('nube')">
+                        <div class="card-top">
+                            <h3 class="author">NubeAzul2024</h3>
+                            <span class="time">Ayer</span>
+                        </div>
+                        <p class="subject">Aislamiento social en campus</p>
+                        <div class="card-bottom">
+                            <span class="chip chip-pending" id="status-badge-nube">PENDIENTE</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL DEL EDITOR CENTRAL -->
+                <section class="editor-panel">
+                    <div class="panel-header">
+                        <div class="user-meta">
+                            <div class="avatar blue-avatar">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 id="panel-author-title">LinceCalmado99</h3>
+                                <p id="panel-author-status">Estado: Esperando respuesta profesional</p>
+                            </div>
+                        </div>
+                        <div class="real-name-blur">
+                            Nombre Real: <span class="blurred-text">███████████</span>
+                        </div>
+                    </div>
+
+                    <div class="patient-message">
+                        <p><i id="panel-message-text">"Hola, me siento muy abrumado por el calendario de finales que se acerca. No puedo dormir y siento que voy a fallar en todo..."</i></p>
+                    </div>
+
+                    <div class="response-tool">
+                        <p class="section-label">
+                            <span class="icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </span>
+                            Editor de Respuesta Profesional
+                        </p>
+
+                        <div class="rich-text-editor">
+                            <div class="toolbar">
+                                <button class="tool-btn" type="button"><b>B</b></button>
+                                <button class="tool-btn" type="button"><i>I</i></button>
+                                <button class="tool-btn" type="button">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                    </svg>
+                                </button>
+                                <div class="vertical-divider"></div>
+                                <button class="tool-btn" type="button">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <textarea id="reply-textarea" placeholder="Escriba aquí sus recomendaciones terapéuticas detalladas..."></textarea>
+                        </div>
+
+                        <div class="editor-actions">
+                            <a href="#" class="draft-link" onclick="event.preventDefault(); alert('Borrador guardado localmente.');">
+                                <span class="icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                        <polyline points="7 3 7 8 15 8"></polyline>
+                                    </svg>
+                                </span>
+                                Guardar Borrador
+                            </a>
+                            <button class="btn-primary pill-btn" onclick="enviarOrientacionClinica()">Enviar Orientación Terapéutica</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- GRILLA INFERIOR -->
+            <div class="grid-bottom">
+                <section class="management-card">
+                    <h3 class="card-title">Gestión de Contenido</h3>
+
+                    <form class="management-form" id="live-resource-form" onsubmit="publicarNuevoRecursoForm(event)">
+                        <div class="input-group">
+                            <label>Título del Recurso</label>
+                            <input type="text" id="form-resource-title" class="custom-input" placeholder="Psicologia" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Categoría</label>
+                                <select id="form-resource-category" class="custom-input">
+                                    <option value="ANSIEDAD">Ansiedad</option>
+                                    <option value="ESTRÉS">Estrés</option>
+                                    <option value="AUTOESTIMA">Autoestima</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Tipo</label>
+                                <select id="form-resource-type" class="custom-input" onchange="actualizarTextoArrastre()">
+                                    <option value="Imagen">Imagen</option>
+                                    <option value="Video">Video</option>
+                                    <option value="PDF">PDF (Lectura)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 1.5rem;">
+                            <label>Descripción</label>
+                            <textarea id="form-resource-desc" class="custom-input textarea-input" placeholder="Breve resumen..." required></textarea>
+                        </div>
+
+                        <!-- ZONA DE ARRASTRE SUTIL -->
+                        <div class="drag-drop-zone" id="drop-zone-resource" onclick="document.getElementById('hidden-file-input').click()">
+                            <span id="drop-zone-text">📎 Arrastra aquí o haz clic para cargar tu Imagen</span>
+                            <input type="file" id="hidden-file-input" style="display: none;" onchange="archivoCargadoPorClick()">
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn-publish-green">Publicar Recurso</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- BIBLIOTECA DE RECURSOS -->
+                <section class="library-card">
+                    <div class="library-header">
+                        <h3 class="card-title">Biblioteca de Recursos</h3>
+                        <div class="filters">
+                            <select class="filter-select" id="library-category-filter" onchange="filtrarBibliotecaPorCategoria()">
+                                <option value="TODAS">Todas las Categorías</option>
+                                <option value="ANSIEDAD">Ansiedad</option>
+                                <option value="ESTRÉS">Estrés</option>
+                                <option value="AUTOESTIMA">Autoestima</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="resource-grid" id="live-resource-grid-container">
+                        <div class="resource-item" data-category="ANSIEDAD" id="res-card-1">
+                            <div class="resource-icon bg-blue-light">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            </div>
+                            <div class="resource-info">
+                                <div class="res-meta"><span class="res-tag text-blue">ANSIEDAD</span></div>
+                                <h4 class="resource-item-title">Respiración 4-7-8</h4>
+                                <div class="res-actions" style="margin-top: 5px;">
+                                    <button class="icon-btn icon-btn-danger" style="border:none; background:none; color:red; cursor:pointer;" onclick="eliminarRecursoEspecialista('res-card-1')">Eliminar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CONTADORES INFERIORES -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-label">Resueltas Hoy</p>
+                        <h3 class="stat-number" id="live-stat-solved">12</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-label">Total Recursos</p>
+                        <h3 class="stat-number" id="live-stat-resources">42</h3>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- CONTROLADORES DINÁMICOS -->
+    <script>
+        const baseDeEstudiantes = {
+            lince: {
+                nombre: "LinceCalmado99",
+                mensaje: `"Hola, me siento muy abrumado por el calendario de finales que se acerca. No puedo dormir y siento que voy a fallar en todo..."`,
+                estado: "Esperando respuesta profesional",
+                idCard: "card-lince"
+            },
+            sombra: {
+                nombre: "SombraPaz12",
+                mensaje: `"Hola doctor, las lecturas obligatorias me están generando altos picos de migraña y fatiga mental crónica. Siento que por más que estudio, mi cerebro ya no retiene la información."`,
+                estado: "Esperando respuesta profesional",
+                idCard: "card-sombra"
+            },
+            nube: {
+                nombre: "NubeAzul2024",
+                mensaje: `"Hola. Siento que no encajo con mis compañeros de grupo de este ciclo en la sede. Me cuesta mucho hablar en las reuniones y prefiero quedarme callada, lo que me genera mucho aislamiento."`,
+                estado: "Esperando respuesta profesional",
+                idCard: "card-nube"
+            }
+        };
+
+        let estudianteSeleccionadoActual = "lince";
+        let pendientesContador = 3;
+        let resueltasHoyContador = 12;
+        let recursosContador = 42;
+
+        // Nueva función vinculada a la campana superior (image_299720.png)
+        function mostrarAlertaNotificaciones() {
+            alert("Tienes " + pendientesContador + " notificaciones pendientes.");
+        }
+
+        function seleccionarEstudiante(clave) {
+            estudianteSeleccionadoActual = clave;
+            const data = baseDeEstudiantes[clave];
+
+            document.querySelectorAll(".inbox-card").forEach(card => card.classList.remove("active"));
+            document.getElementById(data.idCard).classList.add("active");
+
+            document.getElementById("panel-author-title").textContent = data.nombre;
+            document.getElementById("panel-author-status").textContent = "Estado: " + data.estado;
+            document.getElementById("panel-message-text").textContent = data.mensaje;
+            document.getElementById("reply-textarea").value = "";
+        }
+
+        function enviarOrientacionClinica() {
+            const respuestaTexto = document.getElementById("reply-textarea").value.trim();
+            if(respuestaTexto === "") {
+                alert("Por favor, escriba sus recomendaciones antes de enviar.");
+                return;
+            }
+
+            const badgeCard = document.getElementById("status-badge-" + estudianteSeleccionadoActual);
+
+            if(badgeCard.textContent === "PENDIENTE") {
+                badgeCard.textContent = "RESPONDIDO";
+                badgeCard.className = "chip chip-responded chip-responded-style";
+                
+                // Baja el contador dinámico de notificaciones y actualiza la campana
+                pendientesContador--;
+                document.getElementById("pending-count-text").textContent = pendientesContador + " Pendientes";
+                
+                resueltasHoyContador++;
+                document.getElementById("live-stat-solved").textContent = resueltasHoyContador;
+            }
+
+            baseDeEstudiantes[estudianteSeleccionadoActual].estado = "Orientación enviada con éxito";
+            document.getElementById("panel-author-status").textContent = "Estado: Orientación enviada con éxito";
+            document.getElementById("reply-textarea").value = "";
+            alert("¡Orientación enviada con éxito!");
+        }
+
+        function actualizarTextoArrastre() {
+            const tipo = document.getElementById("form-resource-type").value;
+            document.getElementById("drop-zone-text").textContent = "📎 Arrastra aquí o haz clic para cargar tu " + tipo;
+        }
+
+        function archivoCargadoPorClick() {
+            const input = document.getElementById("hidden-file-input");
+            if(input.files.length > 0) {
+                document.getElementById("drop-zone-text").textContent = "✔ Archivo cargado: " + input.files[0].name;
+            }
+        }
+
+        const dropZone = document.getElementById('drop-zone-resource');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                document.getElementById("drop-zone-text").textContent = "✔ Archivo soltado: " + e.dataTransfer.files[0].name;
+            }
+        });
+
+        function publicarNuevoRecursoForm(event) {
+            event.preventDefault();
+            const titulo = document.getElementById("form-resource-title").value.trim();
+            const categoria = document.getElementById("form-resource-category").value;
+            const tipo = document.getElementById("form-resource-type").value;
+            const gridContainer = document.getElementById("live-resource-grid-container");
+            const nuevoCardId = "res-card-" + Date.now();
+
+            let iconSvg = "";
+            if (tipo === "Video") {
+                iconSvg = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`;
+            } else if (tipo === "PDF") {
+                iconSvg = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
+            } else {
+                iconSvg = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+            }
+
+            const nuevoItem = document.createElement("div");
+            nuevoItem.className = "resource-item";
+            nuevoItem.setAttribute("data-category", categoria);
+            nuevoItem.id = nuevoCardId;
+            nuevoItem.innerHTML = `
+                <div class="resource-icon bg-blue-light">${iconSvg}</div>
+                <div class="resource-info">
+                    <div class="res-meta"><span class="res-tag text-blue">${categoria}</span></div>
+                    <h4 class="resource-item-title">${titulo}</h4>
+                    <div class="res-actions" style="margin-top: 5px;">
+                        <button class="icon-btn icon-btn-danger" style="border:none; background:none; color:red; cursor:pointer;" onclick="eliminarRecursoEspecialista('${nuevoCardId}')">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            gridContainer.insertBefore(nuevoItem, gridContainer.firstChild);
+            recursosContador++;
+            document.getElementById("live-stat-resources").textContent = recursosContador;
+            document.getElementById("live-resource-form").reset();
+            actualizarTextoArrastre();
+            alert("¡Recurso creado con éxito!");
+        }
+
+        function filtrarBibliotecaPorCategoria() {
+            const filtro = document.getElementById("library-category-filter").value;
+            document.querySelectorAll("#live-resource-grid-container .resource-item").forEach(tarjeta => {
+                const cat = tarjeta.getAttribute("data-category");
+                tarjeta.style.display = (filtro === "TODAS" || cat === filtro) ? "flex" : "none";
+            });
+        }
+
+        function eliminarRecursoEspecialista(id) {
+            if(confirm("¿Eliminar este recurso?")) {
+                document.getElementById(id).remove();
+                recursosContador--;
+                document.getElementById("live-stat-resources").textContent = recursosContador;
+            }
+        }
+    </script>
+</body>
+
+</html>

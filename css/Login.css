@@ -1,0 +1,375 @@
+/* =========================================
+   2. PANTALLA DE LOGIN 
+   ========================================= */
+
+/* Centrado para la pantalla de inicio */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1100px;
+    width: 100%;
+    padding: 2rem;
+}
+
+.hero-section {
+    flex: 1;
+    max-width: 480px;
+}
+
+.brand-title {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+}
+
+.brand-subtitle {
+    color: var(--on-surface-variant);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.hero-image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--primary);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-card {
+    background-color: var(--surface);
+    width: 100%;
+    max-width: 460px;
+    padding: 3rem;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 24px 48px rgba(107, 138, 254, 0.15);
+}
+
+.login-card h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-subtitle {
+    color: var(--on-surface-variant);
+    font-size: 14px;
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-link {
+    color: var(--primary);
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-container-low);
+    border: 1px solid var(--outline-variant);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(51, 85, 198, 0.1);
+}
+
+.input-wrapper input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+    color: var(--on-background);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-default);
+    padding: 1.25rem;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    margin-top: 1rem;
+    box-shadow: 0 8px 16px rgba(51, 85, 198, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #2a46a4;
+    transform: translateY(-2px);
+}
+
+.register-prompt {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 14px;
+    color: var(--on-surface-variant);
+}
+
+.register-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Efecto de fondo animado */
+.atmospheric-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+}
+
+.blob-purple {
+    top: -10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background-color: #3355c6;
+    animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.05;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 0.40;
+        transform: scale(1.1);
+    }
+}
+/* =========================================
+   3. ELEMENTOS DE LA PANTALLA DE REGISTRO
+   ========================================= */
+
+/* Tarjeta Privacidad Blindada */
+.privacy-card {
+    background-color: var(--surface-container-low);
+    border: 1px solid var(--primary-container);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(51, 85, 198, 0.05);
+}
+
+.privacy-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.privacy-header h3 {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.privacy-card p {
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    line-height: 1.5;
+}
+
+/* Caja de Identidad (Alias) */
+.alias-box {
+    background-color: var(--surface-container-low);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.alias-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.alias-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--on-background);
+    letter-spacing: 0.5px;
+}
+
+.alias-display {
+    background-color: var(--surface);
+    border-radius: var(--radius-default);
+    padding: 1rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 1px solid var(--outline-variant);
+}
+
+.alias-display p {
+    font-size: 11px;
+    color: var(--on-surface-variant);
+    margin-bottom: 6px;
+}
+
+.alias-display h3 {
+    color: var(--secondary);
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    transition: opacity 0.15s ease-in-out; /*GENERARA ALIAS */
+}
+
+/* Botones del Alias */
+.alias-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-outline-small {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-default);
+    padding: 0.6rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-outline-small:hover {
+    background-color: var(--surface);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-success-small {
+    flex: 1;
+    background-color: #1a7364; /* Verde oscuro (status protegido) */
+    border: none;
+    border-radius: var(--radius-default);
+    padding: 0.6rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-success-small:hover {
+    background-color: #14594d;
+}
+
+/* Grupo de Checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.checkbox-group label {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    line-height: 1.4;
+    cursor: pointer;
+    font-weight: 500;
+}
+/* =========================================
+   4. ELEMENTOS DE RECUPERAR CONTRASEÑA
+   ========================================= */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.2s ease;
+}
+
+.back-link:hover {
+    opacity: 0.8;
+}
